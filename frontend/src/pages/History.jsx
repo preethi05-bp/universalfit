@@ -181,14 +181,8 @@ return (
 </div>
             </>
           )}
-             </div>
+        </div>
       )}
-
-      <footer className="history-footer">
-        <p>UNIVERSALFIT © 2026</p>
-        <p>Fit better. Shop smarter.</p>
-      </footer>
-
     </div>
   );
 }

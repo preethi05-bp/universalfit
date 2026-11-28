@@ -555,6 +555,87 @@ setMatchScore(calculatedMatchScore);
   </select>
 </section>
 
+
+<section className="form-section">
+  <div className="section-title">
+    <p className="eyebrow">STEP 02</p>
+    <h2>Size Chart & Measurements</h2>
+    <p>Review your extracted measurements or enter them manually.</p>
+  </div>
+
+  <div className="section-title">
+    <h3>Enter Size Chart Manually</h3>
+<p>Enter or edit the measurements for each available size in centimetres.</p>
+  </div>
+
+  <div className="chart-type-control">
+  <label>Chart Type</label>
+
+  <select
+    className="form-select"
+    value={chartType}
+    onChange={(e) => setChartType(e.target.value)}
+  >
+    <option value="body">Body Measurements</option>
+    <option value="garment">Garment Measurements</option>
+  </select>
+</div>
+
+  <div className="size-chart-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Size</th>
+          {relevantFields.map((field) => (
+            <th key={field}>
+              {field.charAt(0).toUpperCase() + field.slice(1)} (cm)
+            </th>
+          ))}
+        </tr>
+      </thead>
+
+      <tbody>
+        {sizeChart.map((row, index) => (
+          <tr key={row.size}>
+            <td>
+              <input
+                value={row.size}
+                onChange={(e) => {
+                  const updated = [...sizeChart];
+                  updated[index] = {
+                    ...updated[index],
+                    size: e.target.value
+                  };
+                  setSizeChart(updated);
+                }}
+              />
+            </td>
+
+            {relevantFields.map((field) => (
+              <td key={field}>
+                <input
+                  type="number"
+                  step="0.1"
+                  value={row[field]}
+                  onChange={(e) => {
+                    const updated = [...sizeChart];
+                    updated[index] = {
+                      ...updated[index],
+                      [field]: e.target.value
+                    };
+                    setSizeChart(updated);
+                  }}
+                />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
 <section className="form-section">
   <div className="section-title">
     <p className="eyebrow">STEP 03</p>
@@ -590,34 +671,35 @@ setMatchScore(calculatedMatchScore);
 
     {productStatus && <p>{productStatus}</p>}
 
-    <div className="upload-area">
-      <p className="upload-heading">Upload Size Chart</p>
+<div className="upload-area">
+  <p className="upload-heading">Upload Size Chart</p>
 
-      <input
-        type="file"
-        accept="image/*"
-        onChange={(e) => setChartImage(e.target.files[0])}
-      />
+  <input
+    type="file"
+    accept="image/*"
+    onChange={(e) => setChartImage(e.target.files[0])}
+  />
 
-      {chartImage && (
-        <p>Selected image: {chartImage.name}</p>
-      )}
+  {chartImage && (
+    <p>Selected image: {chartImage.name}</p>
+  )}
 
-      <button
-        className="secondary-btn"
-        onClick={handleExtractChart}
-        disabled={ocrLoading}
-      >
-        {ocrLoading ? "Reading Size Chart..." : "Extract Size Chart"}
-      </button>
-    </div>
+  <button
+    className="secondary-btn"
+    onClick={handleExtractChart}
+    disabled={ocrLoading}
+  >
+    {ocrLoading ? "Reading Size Chart..." : "Extract Size Chart"}
+  </button>
+</div>
 
-    {ocrText && (
-      <div>
-        <h3>Extracted Size Chart Text</h3>
-        <pre>{ocrText}</pre>
-      </div>
-    )}
+{ocrText && (
+  <div>
+    <h3>Extracted Size Chart Text</h3>
+    <pre>{ocrText}</pre>
+  </div>
+)}
+
 
     {platform && <h3>Confirm Product Details</h3>}
 

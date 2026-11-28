@@ -386,44 +386,47 @@ a {
 }
 /* SIZE CHART TABLE */
 
-.size-chart-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-  background: #FFFFFF;
-  border: 1px solid #E8E1D7;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
 .size-chart-table th {
-  background: #E8E1D7;
-  color: #292824;
-  padding: 15px;
+  background: #F1EDE5;
+  color: #514B42;
+  padding: 15px 12px;
   font-size: 13px;
   font-weight: 600;
-  text-align: left;
-  text-transform: capitalize;
+  text-align: center;
+  border-bottom: 1px solid #E8E1D7;
 }
 
 .size-chart-table td {
-  padding: 12px 15px;
-  border-bottom: 1px solid #EEEAE3;
-  color: #625C54;
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #F0ECE5;
 }
 
 .size-chart-table input {
-  width: 100%;
-  min-width: 65px;
+  width: 85px;
   padding: 10px;
-  border: 1px solid #DED6CB;
-  border-radius: 6px;
-  background: #F8F6F1;
+  border: 1px solid #E5DED3;
+  border-radius: 7px;
+  background: #FCFBF8;
+  text-align: center;
   outline: none;
 }
 
 .size-chart-table input:focus {
-  border-color: #8C7D6D;
+  border-color: #9B8972;
+  background: #FFFFFF;
+}
+.size-chart-table tr:last-child td {
+  border-bottom: none;
+}
+
+.size-chart-table tbody tr:hover {
+  background: #FAF8F4;
+}
+
+.size-chart-table td:first-child {
+  font-weight: 600;
+  color: #514B42;
 }
 /* PRODUCT DETAILS */
 
@@ -1114,4 +1117,27 @@ a {
     grid-template-columns: 1fr;
     padding: 0 18px;
   }
+}
+/* STEP 02 - Chart Type Alignment */
+.chart-type-control {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.chart-type-control label {
+  white-space: nowrap;
+  font-weight: 500;
+  color: #514B42;
+}
+
+.chart-type-control .form-select {
+  width: 280px;
+  max-width: 100%;
+  padding: 12px 14px;
+}
+
+.size-chart-table {
+  margin-top: 12px;
 }
