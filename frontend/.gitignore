@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+backend/venv/
+
+# Django database
+db.sqlite3
+*.sqlite3
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# React
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Build files
+dist/
+build/
+.vite/
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
+# Local secret and configuration files
+local_settings.py
